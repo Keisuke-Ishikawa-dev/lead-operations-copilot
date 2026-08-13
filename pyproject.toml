@@ -1,0 +1,17 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="lead-operations-copilot"
+version="0.1.0"
+requires-python=">=3.11"
+dependencies=["fastapi>=0.110,<1","uvicorn>=0.29,<1","pydantic>=2.6,<3"]
+[project.optional-dependencies]
+dev=["pytest>=8,<10","httpx>=0.27,<1"]
+[project.scripts]
+lead-copilot="lead_copilot.web:main"
+[tool.setuptools.packages.find]
+where=["src"]
+[tool.pytest.ini_options]
+testpaths=["tests"]
+pythonpath=["src"]

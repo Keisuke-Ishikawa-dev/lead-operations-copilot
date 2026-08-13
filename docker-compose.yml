@@ -1,0 +1,8 @@
+services:
+  copilot:
+    build: .
+    ports: ["8090:8090"]
+    volumes: ["lead-data:/app/data"]
+    restart: unless-stopped
+volumes:
+  lead-data:
